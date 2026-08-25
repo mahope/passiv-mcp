@@ -19,5 +19,7 @@ jobs:
         run: |
           curl -sL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           chmod +x mcp-publisher
-      - name: Publish (GitHub OIDC)
+      - name: Authenticate (GitHub OIDC)
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
         run: ./mcp-publisher publish
