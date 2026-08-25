@@ -11,6 +11,8 @@ Four tools, backed by the free [Passiv](https://hermes-passiv.pages.dev) APIs:
 | `profile_page` | Page profile: meta/OG tags, JSON-LD, heading structure, alt-text coverage, security headers, score + grade |
 | `check_security_headers` | CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy |
 
+Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.mahope/passiv-mcp`.
+
 Works with any MCP client: Claude Desktop, Claude Code, Cursor, Windsurf, and others.
 
 ## Install
