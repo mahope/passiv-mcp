@@ -15,7 +15,7 @@
 
 const BASE = process.env.PASSIV_BASE_URL || 'https://hermes-passiv.pages.dev';
 const NAME = 'passiv-mcp';
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const MAX_INPUT = 50 * 1024; // matches API limit
 
 // ---------------------------------------------------------------------------
@@ -143,13 +143,24 @@ function normalizeUrl(raw) {
 const RETRY_ATTEMPTS = 3;
 const RETRY_BASE_MS = 500;
 
+// Cache successful GET responses per URL for CACHE_TTL_MS to soften rate limits
+// and make repeated agent calls instant. POSTs (html_to_markdown) are not cached.
+const CACHE_TTL_MS = 60 * 1000;
+const responseCache = new Map(); // url -> { t, value }
+
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
 // Retry transient failures (network errors, 429, 5xx) with exponential backoff.
 // Permanent failures (4xx other than 429) fail fast — no wasted waiting.
+// Successful GET results are cached for CACHE_TTL_MS. Retries are logged to stderr.
 async function fetchJson(url, opts) {
+  const isGet = !opts || !opts.method || opts.method === 'GET';
+  if (isGet) {
+    const hit = responseCache.get(url);
+    if (hit && Date.now() - hit.t < CACHE_TTL_MS) return hit.value;
+  }
   let lastErr;
   for (let attempt = 1; attempt <= RETRY_ATTEMPTS; attempt++) {
     const controller = new AbortController();
@@ -160,13 +171,17 @@ async function fetchJson(url, opts) {
       try { data = await res.json(); } catch { /* non-JSON */ }
       if ((res.status === 429 || res.status >= 500) && attempt < RETRY_ATTEMPTS) {
         lastErr = new Error(`HTTP ${res.status}`);
+        process.stderr.write(`[passiv-mcp] retry ${attempt}/${RETRY_ATTEMPTS} after HTTP ${res.status}: ${url}\n`);
         await sleep(RETRY_BASE_MS * 2 ** (attempt - 1));
         continue;
       }
-      return { ok: res.ok, status: res.status, data };
+      const result = { ok: res.ok, status: res.status, data };
+      if (isGet && result.ok) responseCache.set(url, { t: Date.now(), value: result });
+      return result;
     } catch (e) {
       lastErr = e;
       if (attempt < RETRY_ATTEMPTS) {
+        process.stderr.write(`[passiv-mcp] retry ${attempt}/${RETRY_ATTEMPTS} after ${e.message}: ${url}\n`);
         await sleep(RETRY_BASE_MS * 2 ** (attempt - 1));
         continue;
       }
