@@ -1,0 +1,33 @@
+{
+  "name": "passiv-mcp",
+  "version": "1.0.0",
+  "description": "MCP server: free web tools for AI agents — HTML to Markdown, EU compliance scan, page profile, security header check. Zero auth, zero dependencies.",
+  "main": "server.js",
+  "bin": {
+    "passiv-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "markdown",
+    "html-to-markdown",
+    "gdpr",
+    "compliance",
+    "accessibility",
+    "security-headers",
+    "ai-tools"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahope/passiv-mcp.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
