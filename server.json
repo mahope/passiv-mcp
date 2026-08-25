@@ -5,6 +5,7 @@
   "description": "Free web tools for AI agents: HTML to Markdown, compliance scan, page profile, security headers.",
   "version": "1.0.0",
   "repository": {
-    "url": "https://github.com/mahope/passiv-mcp"
+    "source": "github",
+    "url": "git+https://github.com/mahope/passiv-mcp.git"
   }
 }
