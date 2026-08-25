@@ -15,7 +15,7 @@
 
 const BASE = process.env.PASSIV_BASE_URL || 'https://hermes-passiv.pages.dev';
 const NAME = 'passiv-mcp';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const MAX_INPUT = 50 * 1024; // matches API limit
 
 // ---------------------------------------------------------------------------
@@ -140,17 +140,41 @@ function normalizeUrl(raw) {
   return u.toString();
 }
 
+const RETRY_ATTEMPTS = 3;
+const RETRY_BASE_MS = 500;
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+// Retry transient failures (network errors, 429, 5xx) with exponential backoff.
+// Permanent failures (4xx other than 429) fail fast — no wasted waiting.
 async function fetchJson(url, opts) {
-  const controller = new AbortController();
-  const t = setTimeout(() => controller.abort(), 30000);
-  try {
-    const res = await fetch(url, { ...opts, signal: controller.signal });
-    let data = null;
-    try { data = await res.json(); } catch { /* non-JSON */ }
-    return { ok: res.ok, status: res.status, data };
-  } finally {
-    clearTimeout(t);
+  let lastErr;
+  for (let attempt = 1; attempt <= RETRY_ATTEMPTS; attempt++) {
+    const controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), 30000);
+    try {
+      const res = await fetch(url, { ...opts, signal: controller.signal });
+      let data = null;
+      try { data = await res.json(); } catch { /* non-JSON */ }
+      if ((res.status === 429 || res.status >= 500) && attempt < RETRY_ATTEMPTS) {
+        lastErr = new Error(`HTTP ${res.status}`);
+        await sleep(RETRY_BASE_MS * 2 ** (attempt - 1));
+        continue;
+      }
+      return { ok: res.ok, status: res.status, data };
+    } catch (e) {
+      lastErr = e;
+      if (attempt < RETRY_ATTEMPTS) {
+        await sleep(RETRY_BASE_MS * 2 ** (attempt - 1));
+        continue;
+      }
+    } finally {
+      clearTimeout(t);
+    }
   }
+  throw lastErr || new Error('Request failed');
 }
 
 function textResult(text) {
