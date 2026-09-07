@@ -66,6 +66,11 @@ HTML sent to `html_to_markdown` is converted and discarded immediately.
 - [clean-copy-cli](https://github.com/mahope/clean-copy-cli) — CLI version
 - [compliance-site-check](https://github.com/mahope/compliance-site-check) — GitHub Action with the compliance engine
 
+## Releasing
+
+`npm run release -- patch` (or `minor`/`major`) bumps the version, commits and pushes the tag.
+CI publishes to npm and creates the GitHub release.
+
 ## License
 
 MIT

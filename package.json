@@ -34,5 +34,10 @@
     "access": "public"
   },
   "homepage": "https://github.com/mahope/passiv-mcp",
-  "bugs": "https://github.com/mahope/passiv-mcp/issues"
+  "bugs": "https://github.com/mahope/passiv-mcp/issues",
+  "scripts": {
+    "test": "node test.js",
+    "version": "node scripts/sync-server-json.mjs && git add server.json",
+    "release": "node scripts/release.mjs"
+  }
 }
