@@ -2,7 +2,7 @@
 
 MCP server that gives AI agents free web tools — zero auth, zero dependencies.
 
-Four tools, backed by the free [Passiv](https://github.com/mahope/passiv-mcp) APIs:
+Four tools, backed by the free APIs at [mahope.tools](https://mahope.tools):
 
 | Tool | What it does |
 |------|--------------|
@@ -19,7 +19,7 @@ Works with any MCP client: Claude Desktop, Claude Code, Cursor, Windsurf, and ot
 
 No dependencies. Node.js 18+ required.
 
-### Run from GitHub (no clone needed)
+### Run with npx (no install needed)
 
 ```bash
 npx @mahope/passiv-mcp
@@ -57,7 +57,7 @@ Once connected, try:
 
 ## Privacy
 
-URLs sent to a tool are fetched server-side by the Passiv scan proxy and not stored.
+URLs sent to a tool are fetched server-side by the mahope.tools scan proxy and not stored.
 HTML sent to `html_to_markdown` is converted and discarded immediately.
 
 ## Related
@@ -69,3 +69,7 @@ HTML sent to `html_to_markdown` is converted and discarded immediately.
 ## License
 
 MIT
+
+## Author
+
+Built by Mads Holst Jensen — developer and technical partner for small businesses, Odense, Denmark. https://mahoje.dk
