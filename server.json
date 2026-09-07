@@ -3,7 +3,7 @@
   "name": "io.github.mahope/passiv-mcp",
   "title": "Passiv Web Tools",
   "description": "Free web tools for AI agents: HTML to Markdown, compliance scan, page profile, security headers.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "repository": {
     "source": "github",
     "url": "https://github.com/mahope/passiv-mcp"

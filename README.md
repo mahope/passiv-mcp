@@ -2,7 +2,7 @@
 
 MCP server that gives AI agents free web tools — zero auth, zero dependencies.
 
-Four tools, backed by the free [Passiv](https://hermes-passiv.pages.dev) APIs:
+Four tools, backed by the free [Passiv](https://github.com/mahope/passiv-mcp) APIs:
 
 | Tool | What it does |
 |------|--------------|
@@ -22,7 +22,7 @@ No dependencies. Node.js 18+ required.
 ### Run from GitHub (no clone needed)
 
 ```bash
-npx github:mahope/passiv-mcp
+npx @mahope/passiv-mcp
 ```
 
 ### Claude Desktop
@@ -34,7 +34,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "passiv": {
       "command": "npx",
-      "args": ["github:mahope/passiv-mcp"]
+      "args": ["@mahope/passiv-mcp"]
     }
   }
 }
@@ -43,7 +43,7 @@ Add to `claude_desktop_config.json`:
 ### Claude Code
 
 ```bash
-claude mcp add passiv -- npx github:mahope/passiv-mcp
+claude mcp add passiv -- npx @mahope/passiv-mcp
 ```
 
 ## Example prompts

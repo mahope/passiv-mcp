@@ -15,7 +15,7 @@
 
 const BASE = process.env.PASSIV_BASE_URL || 'https://hermes-passiv.pages.dev';
 const NAME = 'passiv-mcp';
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const MAX_INPUT = 50 * 1024; // matches API limit
 
 // ---------------------------------------------------------------------------
